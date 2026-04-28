@@ -1,0 +1,322 @@
+{
+  "info": {
+    "_postman_id": "curriculo-api-collection",
+    "name": "Currículo API",
+    "description": "CRUD completo da API REST de Currículo (Express + PostgreSQL/NeonDB)\n\nVariáveis configuradas:\n- {{baseUrl}} – URL base do servidor\n- {{pessoaId}} – ID da pessoa selecionada\n- {{registroId}} – ID do registro filho selecionado",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl",    "value": "https://seu-projeto.vercel.app/api", "type": "string" },
+    { "key": "pessoaId",   "value": "1",  "type": "string" },
+    { "key": "registroId", "value": "1",  "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "🔖 Pessoas",
+      "item": [
+        {
+          "name": "GET – Listar todas as pessoas",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/pessoas",
+            "description": "Retorna todas as pessoas cadastradas."
+          }
+        },
+        {
+          "name": "GET – Buscar pessoa por ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/pessoas/{{pessoaId}}",
+            "description": "Retorna uma pessoa pelo ID. Altere {{pessoaId}}."
+          }
+        },
+        {
+          "name": "GET – Currículo completo da pessoa",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/pessoas/{{pessoaId}}/curriculo",
+            "description": "Retorna a pessoa com todas as entidades relacionadas."
+          }
+        },
+        {
+          "name": "POST – Criar pessoa",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/pessoas",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"João Silva\",\n  \"email\": \"joao.silva@email.com\",\n  \"telefone\": \"+55 81 91234-5678\",\n  \"linkedin\": \"linkedin.com/in/joaosilva\",\n  \"github\": \"github.com/joaosilva\",\n  \"resumo\": \"Desenvolvedor apaixonado por tecnologia.\"\n}"
+            }
+          }
+        },
+        {
+          "name": "PUT – Atualizar pessoa",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/pessoas/{{pessoaId}}",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Ana Lima (atualizado)\",\n  \"email\": \"ana.lima@email.com\",\n  \"telefone\": \"+55 81 99999-0000\",\n  \"linkedin\": \"linkedin.com/in/analima\",\n  \"github\": \"github.com/analima\",\n  \"resumo\": \"Resumo atualizado via PUT.\"\n}"
+            }
+          }
+        },
+        {
+          "name": "DELETE – Remover pessoa",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/pessoas/{{pessoaId}}",
+            "description": "Remove a pessoa e todos os dados relacionados (CASCADE)."
+          }
+        }
+      ]
+    },
+    {
+      "name": "🎓 Formações",
+      "item": [
+        {
+          "name": "GET – Listar formações da pessoa",
+          "request": { "method": "GET", "url": "{{baseUrl}}/pessoas/{{pessoaId}}/formacoes" }
+        },
+        {
+          "name": "GET – Buscar formação por ID",
+          "request": { "method": "GET", "url": "{{baseUrl}}/pessoas/{{pessoaId}}/formacoes/{{registroId}}" }
+        },
+        {
+          "name": "POST – Criar formação",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/pessoas/{{pessoaId}}/formacoes",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"instituicao\": \"CESAR School\",\n  \"curso\": \"Análise e Desenvolvimento de Sistemas\",\n  \"grau\": \"Tecnólogo\",\n  \"inicio\": \"2024-02-01\",\n  \"termino\": null,\n  \"em_andamento\": true,\n  \"descricao\": \"Curso focado em desenvolvimento web e mobile.\"\n}"
+            }
+          }
+        },
+        {
+          "name": "PUT – Atualizar formação",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/pessoas/{{pessoaId}}/formacoes/{{registroId}}",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"instituicao\": \"CESAR School\",\n  \"curso\": \"Análise e Desenvolvimento de Sistemas\",\n  \"grau\": \"Tecnólogo\",\n  \"inicio\": \"2024-02-01\",\n  \"termino\": \"2026-12-01\",\n  \"em_andamento\": false,\n  \"descricao\": \"Atualizado.\"\n}"
+            }
+          }
+        },
+        {
+          "name": "DELETE – Remover formação",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/pessoas/{{pessoaId}}/formacoes/{{registroId}}" }
+        }
+      ]
+    },
+    {
+      "name": "💼 Experiências",
+      "item": [
+        {
+          "name": "GET – Listar experiências",
+          "request": { "method": "GET", "url": "{{baseUrl}}/pessoas/{{pessoaId}}/experiencias" }
+        },
+        {
+          "name": "GET – Buscar experiência por ID",
+          "request": { "method": "GET", "url": "{{baseUrl}}/pessoas/{{pessoaId}}/experiencias/{{registroId}}" }
+        },
+        {
+          "name": "POST – Criar experiência",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/pessoas/{{pessoaId}}/experiencias",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"empresa\": \"Startup XYZ\",\n  \"cargo\": \"Dev Júnior\",\n  \"inicio\": \"2024-01-01\",\n  \"termino\": null,\n  \"atual\": true,\n  \"descricao\": \"Desenvolvimento de features em React e Node.\"\n}"
+            }
+          }
+        },
+        {
+          "name": "PUT – Atualizar experiência",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/pessoas/{{pessoaId}}/experiencias/{{registroId}}",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"empresa\": \"Startup XYZ\",\n  \"cargo\": \"Dev Pleno\",\n  \"inicio\": \"2024-01-01\",\n  \"termino\": null,\n  \"atual\": true,\n  \"descricao\": \"Promovido a Pleno.\"\n}"
+            }
+          }
+        },
+        {
+          "name": "DELETE – Remover experiência",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/pessoas/{{pessoaId}}/experiencias/{{registroId}}" }
+        }
+      ]
+    },
+    {
+      "name": "🛠️ Habilidades",
+      "item": [
+        {
+          "name": "GET – Listar habilidades",
+          "request": { "method": "GET", "url": "{{baseUrl}}/pessoas/{{pessoaId}}/habilidades" }
+        },
+        {
+          "name": "GET – Buscar habilidade por ID",
+          "request": { "method": "GET", "url": "{{baseUrl}}/pessoas/{{pessoaId}}/habilidades/{{registroId}}" }
+        },
+        {
+          "name": "POST – Criar habilidade",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/pessoas/{{pessoaId}}/habilidades",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Vue.js\",\n  \"nivel\": \"Intermediário\",\n  \"categoria\": \"Frontend\"\n}"
+            }
+          }
+        },
+        {
+          "name": "PUT – Atualizar habilidade",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/pessoas/{{pessoaId}}/habilidades/{{registroId}}",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Vue.js\",\n  \"nivel\": \"Avançado\",\n  \"categoria\": \"Frontend\"\n}"
+            }
+          }
+        },
+        {
+          "name": "DELETE – Remover habilidade",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/pessoas/{{pessoaId}}/habilidades/{{registroId}}" }
+        }
+      ]
+    },
+    {
+      "name": "🚀 Projetos",
+      "item": [
+        {
+          "name": "GET – Listar projetos",
+          "request": { "method": "GET", "url": "{{baseUrl}}/pessoas/{{pessoaId}}/projetos" }
+        },
+        {
+          "name": "GET – Buscar projeto por ID",
+          "request": { "method": "GET", "url": "{{baseUrl}}/pessoas/{{pessoaId}}/projetos/{{registroId}}" }
+        },
+        {
+          "name": "POST – Criar projeto",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/pessoas/{{pessoaId}}/projetos",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"App de Finanças\",\n  \"descricao\": \"Controle financeiro pessoal.\",\n  \"url\": \"github.com/user/financas\",\n  \"tecnologias\": \"React Native, Node.js, SQLite\",\n  \"inicio\": \"2024-03-01\",\n  \"termino\": null\n}"
+            }
+          }
+        },
+        {
+          "name": "PUT – Atualizar projeto",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/pessoas/{{pessoaId}}/projetos/{{registroId}}",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"App de Finanças (v2)\",\n  \"descricao\": \"Versão com suporte multi-moeda.\",\n  \"url\": \"github.com/user/financas\",\n  \"tecnologias\": \"React Native, Node.js, PostgreSQL\",\n  \"inicio\": \"2024-03-01\",\n  \"termino\": \"2024-12-01\"\n}"
+            }
+          }
+        },
+        {
+          "name": "DELETE – Remover projeto",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/pessoas/{{pessoaId}}/projetos/{{registroId}}" }
+        }
+      ]
+    },
+    {
+      "name": "🏆 Certificações",
+      "item": [
+        {
+          "name": "GET – Listar certificações",
+          "request": { "method": "GET", "url": "{{baseUrl}}/pessoas/{{pessoaId}}/certificacoes" }
+        },
+        {
+          "name": "GET – Buscar certificação por ID",
+          "request": { "method": "GET", "url": "{{baseUrl}}/pessoas/{{pessoaId}}/certificacoes/{{registroId}}" }
+        },
+        {
+          "name": "POST – Criar certificação",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/pessoas/{{pessoaId}}/certificacoes",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Scrum Foundation Professional\",\n  \"emissor\": \"CertiProf\",\n  \"data_emissao\": \"2024-05-10\",\n  \"validade\": \"2026-05-10\",\n  \"credencial\": \"https://certiprof.com/verify/XYZ\"\n}"
+            }
+          }
+        },
+        {
+          "name": "PUT – Atualizar certificação",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/pessoas/{{pessoaId}}/certificacoes/{{registroId}}",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Scrum Foundation Professional\",\n  \"emissor\": \"CertiProf\",\n  \"data_emissao\": \"2024-05-10\",\n  \"validade\": \"2028-05-10\",\n  \"credencial\": \"https://certiprof.com/verify/XYZ-v2\"\n}"
+            }
+          }
+        },
+        {
+          "name": "DELETE – Remover certificação",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/pessoas/{{pessoaId}}/certificacoes/{{registroId}}" }
+        }
+      ]
+    },
+    {
+      "name": "🌐 Idiomas",
+      "item": [
+        {
+          "name": "GET – Listar idiomas",
+          "request": { "method": "GET", "url": "{{baseUrl}}/pessoas/{{pessoaId}}/idiomas" }
+        },
+        {
+          "name": "GET – Buscar idioma por ID",
+          "request": { "method": "GET", "url": "{{baseUrl}}/pessoas/{{pessoaId}}/idiomas/{{registroId}}" }
+        },
+        {
+          "name": "POST – Criar idioma",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/pessoas/{{pessoaId}}/idiomas",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idioma\": \"Francês\",\n  \"nivel\": \"Básico\"\n}"
+            }
+          }
+        },
+        {
+          "name": "PUT – Atualizar idioma",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/pessoas/{{pessoaId}}/idiomas/{{registroId}}",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idioma\": \"Francês\",\n  \"nivel\": \"Intermediário\"\n}"
+            }
+          }
+        },
+        {
+          "name": "DELETE – Remover idioma",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/pessoas/{{pessoaId}}/idiomas/{{registroId}}" }
+        }
+      ]
+    }
+  ]
+}
